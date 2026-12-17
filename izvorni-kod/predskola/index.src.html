@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jurko</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Jurko: sunčana dječja soba. Topli papir, meke kartice, tri bojice za kategorije. */
+  --paper:#fff8ef; --paper2:#fff1dd; --card:#ffffff; --ink:#2b2236; --muted:#6d6878; --line:#efe6da;
+  --red:#e8553a; --blue:#2f7fd1; --green:#2e9b57; --sun:#ffc43d; --pink:#ff8fb1; --sky:#dff0ff;
+  --shadow:0 1px 2px rgba(60,40,20,.06),0 8px 24px rgba(60,40,20,.08);
+  --display:"Baloo 2","Nunito",system-ui,sans-serif; --body:"Nunito",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#1d1a22;--paper2:#25212c;--card:#2a2632;--ink:#f3f0f7;--muted:#aaa4b6;--line:#3a3545;--red:#ff7a5e;--blue:#6aaef5;--green:#5cc485;--sun:#ffd166;--sky:#24324a;--shadow:0 8px 24px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#1d1a22;--paper2:#25212c;--card:#2a2632;--ink:#f3f0f7;--muted:#aaa4b6;--line:#3a3545;--red:#ff7a5e;--blue:#6aaef5;--green:#5cc485;--sun:#ffd166;--sky:#24324a;--shadow:0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--sky) 0%,var(--paper2) 60%,#ffe3ec 100%);border-bottom:1px solid var(--line)}
+.hero-in{max-width:1400px;margin:0 auto;padding:28px 24px 30px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;position:relative;z-index:1}
+.logo{width:96px;height:96px;flex:none;filter:drop-shadow(0 6px 10px rgba(47,127,209,.25))}
+@media (prefers-reduced-motion:no-preference){.logo{animation:bob 3.2s ease-in-out infinite}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,6vw,64px);margin:0;line-height:.95;letter-spacing:-.01em}
+.hero h1 .j{color:var(--red)}.hero h1 .u{color:var(--sun)}.hero h1 .r{color:var(--blue)}.hero h1 .k{color:var(--green)}.hero h1 .o{color:var(--pink)}
+.hero .lead{margin:6px 0 12px;font-size:18px;max-width:640px;color:var(--ink)}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;box-shadow:var(--shadow)}
+.hero .deco{position:absolute;font-size:44px;opacity:.5;pointer-events:none;z-index:0}
+@media (max-width:700px){.hero .deco{display:none}.logo{width:72px;height:72px}}
+section.panel{background:var(--card);border-radius:24px;padding:20px;display:grid;gap:14px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.side{display:grid;gap:20px}
+h2{font-family:var(--display);font-size:24px;margin:0;display:flex;align-items:center;gap:10px;text-wrap:balance;line-height:1.1}
+h2 .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:12px;color:#fff;font-size:18px;flex:none}
+.n1{background:var(--pink)}.n2{background:var(--red)}.n3{background:var(--blue)}.n4{background:var(--green)}.n5{background:var(--sun);color:#2b2236!important}
+label{font-weight:800;font-size:13px;color:var(--muted)}
+input[type=text],input[type=number],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:9px 12px;min-height:44px}
+textarea{min-height:92px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:10px 18px;cursor:pointer;background:var(--ink);color:var(--card);min-height:44px}
+button.primary{background:linear-gradient(135deg,var(--red),#f07a3a);color:#fff;box-shadow:0 6px 16px rgba(232,85,58,.3)}
+button.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+button.small{padding:6px 12px;font-size:13px;min-height:36px}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.profiles{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:999px;padding:4px 14px 4px 4px;background:var(--paper);cursor:pointer;font-weight:800;color:var(--ink);min-height:44px}
+.chip[aria-pressed="true"]{border-color:var(--blue);background:var(--sky)}
+.chip img,.chip .ph{width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--sun);display:grid;place-items:center;color:#2b2236;font-size:15px}
+.photo{display:flex;gap:14px;align-items:center}
+.photo .big{width:92px;height:92px;border-radius:50%;object-fit:cover;border:4px solid var(--sun);background:var(--line);flex:none}
+.hint{font-size:13px;color:var(--muted);margin:0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tab{background:var(--paper);color:var(--ink);border:2px solid var(--line);padding:10px 8px;display:grid;justify-items:center;gap:2px;border-radius:18px;font-size:15px}
+.tab .ti{font-size:26px;line-height:1}
+.tab[aria-selected="true"]{color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+.tab[data-cat=pisanje][aria-selected="true"]{background:var(--red)}
+.tab[data-cat=racunanje][aria-selected="true"]{background:var(--blue)}
+.tab[data-cat=izgovor][aria-selected="true"]{background:var(--green)}
+.tab[data-cat=bojanje][aria-selected="true"]{background:#9c4dcc}
+.gen[data-cat=bojanje]{--c:#9c4dcc}
+.tab[data-cat=sve][aria-selected="true"]{background:linear-gradient(135deg,var(--red),var(--sun) 35%,var(--blue) 70%,var(--green))}
+.gens{display:grid;gap:10px}
+.sub{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:8px 0 0}
+.gen{border:2px solid var(--line);border-radius:20px;padding:12px;display:grid;grid-template-columns:84px 1fr;gap:12px;background:var(--card);transition:border-color .15s}
+.gen:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+.gen[data-cat=pisanje]{--c:var(--red)}.gen[data-cat=racunanje]{--c:var(--blue)}.gen[data-cat=izgovor]{--c:var(--green)}
+.gen .thumb{width:84px;height:119px;border-radius:10px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15);display:block}
+.gen .body{display:grid;gap:6px;min-width:0}
+.gen b{font-size:16px;font-family:var(--display);line-height:1.15}.gen p{margin:0;font-size:13px;color:var(--muted)}
+.gen .params{display:flex;gap:8px;flex-wrap:wrap;align-items:end;grid-column:1/-1}
+.gen .params>div{display:grid;gap:2px;min-width:130px;flex:1}
+.gen .add{background:var(--c);color:#fff}
+.plan{display:grid;gap:8px}
+.plan .item{display:flex;align-items:center;gap:10px;border-radius:14px;padding:8px 10px 8px 14px;font-size:14px;background:var(--paper)}
+.plan .item .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.plan .item span{flex:1}
+.empty{color:var(--muted);font-size:14px;margin:0;padding:18px;text-align:center;border:2px dashed var(--line);border-radius:16px}
+.preview{display:grid;gap:20px}
+.previewhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.sheet{background:var(--paper);border-radius:18px;padding:10px;display:grid;gap:8px}
+.sheet canvas{width:100%;height:auto;border-radius:6px;background:#fff;display:block;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+@media (prefers-reduced-motion:no-preference){.sheet canvas{transition:transform .2s}.sheet:hover canvas{transform:translateY(-3px) rotate(-.4deg)}}
+.sheet .row{justify-content:space-between}
+.status{font-size:14px;color:var(--muted);min-height:1.5em;margin:0}
+.audios{display:grid;gap:6px}.audios .a{display:flex;gap:8px;align-items:center;font-size:13px}.audios audio{height:34px;flex:1;min-width:0}
+details summary{cursor:pointer;font-weight:800}
+.sounds{font-size:13px;color:var(--muted);display:grid;gap:2px}.sounds b{color:var(--ink)}
+.wishbox{position:relative}.wishbox textarea{padding-right:76px;min-height:116px;background:var(--paper)}
+.mic{position:absolute;right:12px;bottom:14px;width:56px;height:56px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--red);color:#fff;box-shadow:0 6px 14px rgba(232,85,58,.35)}
+.mic svg{width:28px;height:28px;fill:currentColor}
+.mic[aria-pressed="true"]{background:#d81b3a}
+@media (prefers-reduced-motion:no-preference){.mic[aria-pressed="true"]{animation:pulse 1.2s infinite}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(216,27,58,.5)}70%{box-shadow:0 0 0 16px rgba(216,27,58,0)}100%{box-shadow:0 0 0 0 rgba(216,27,58,0)}}
+#recBtn[aria-pressed="true"]{background:#d81b3a}
+.guide{border:2px solid var(--green);border-radius:18px;padding:14px;display:grid;gap:10px;background:color-mix(in srgb,var(--green) 6%,var(--card))}
+.guide h3{margin:0;font-family:var(--display);font-size:20px}
+.guide .gtop{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.guide canvas{width:120px;height:96px;flex:none}
+.guide h4{margin:4px 0 2px;font-size:14px;color:var(--green)}
+.guide ul,.guide ol{margin:0;padding-left:20px;font-size:14px;display:grid;gap:3px}
+.guide .words{font-size:14px}
+.guide .warn{background:color-mix(in srgb,var(--sun) 22%,var(--card));border-radius:10px;padding:8px 10px;font-size:13px}
+.filebtn{position:relative;overflow:hidden;display:inline-block}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.hero .deco{animation:dance 2.6s ease-in-out infinite}.hero .deco:nth-of-type(2){animation-delay:.5s;animation-duration:3s}.hero .deco:nth-of-type(3){animation-delay:1s;animation-duration:2.2s}.hero .deco:nth-of-type(4){animation-delay:1.4s;animation-duration:2.8s}.hero .deco:nth-of-type(5){animation-delay:.8s}
+ .pill:hover{animation:wiggle .5s ease-in-out}}
+@keyframes dance{0%,100%{transform:translateY(0) rotate(-8deg) scale(1)}25%{transform:translateY(-10px) rotate(6deg) scale(1.08)}50%{transform:translateY(0) rotate(-4deg)}75%{transform:translateY(-6px) rotate(10deg) scale(1.05)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-4deg)}60%{transform:rotate(4deg)}}
+.sheet canvas{cursor:pointer}
+dialog#editor{border:0;border-radius:24px;padding:0;max-width:min(1100px,96vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog#editor::backdrop{background:rgba(30,20,40,.45)}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;padding:20px;max-height:92vh;overflow:auto}
+@media (max-width:800px){.ed{grid-template-columns:1fr}}
+.ed canvas{position:sticky;top:0;width:100%;height:auto;border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,.18);background:#fff}
+.edside{display:grid;gap:12px;align-content:start}
+.edside h3{margin:0;font-family:var(--display);font-size:22px}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatches button{width:40px;height:40px;min-height:40px;border-radius:50%;padding:0;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line)}
+.swatches button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink)}
+.words{display:grid;gap:6px;max-height:260px;overflow:auto}
+.words .w{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:var(--paper);border-radius:12px;padding:6px 8px;font-weight:800}
+.words .w span{flex:1;min-width:80px}
+.check{display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px}
+.check input{width:22px;height:22px}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}.foto{display:grid;gap:4px;background:var(--paper);border-radius:14px;padding:6px}.foto img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}.foto input{min-height:36px;padding:4px 8px;font-size:14px}.foto .row{flex-wrap:nowrap}
+main{max-width:1500px;margin:0 auto;display:grid;gap:22px;padding:24px 24px 40px;grid-template-columns:minmax(0,1fr)}
+.toprow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.toprow .col{display:grid;gap:22px;align-content:start}
+@media (max-width:1100px){.toprow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.toprow .col:last-child{grid-column:1/-1}}
+@media (max-width:760px){.toprow{grid-template-columns:minmax(0,1fr)}main{padding:16px}}
+.paketpanel{}
+.toprow .col:last-child .sheets{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}.toprow .col:last-child .sheet .row{flex-direction:column;align-items:stretch;gap:6px}.toprow .col:last-child .sheet .row .row{flex-direction:row;flex-wrap:wrap}
+@media (max-width:1100px){.paketpanel{position:static;max-height:none}}
+.badge{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:999px;background:var(--green);color:#fff;font-size:16px;font-family:var(--body);font-weight:800}
+.gens{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));align-items:start}
+.gens .sub{grid-column:1/-1;font-size:13px;padding-top:6px;border-top:1px dashed var(--line)}
+.gens .cathead{grid-column:1/-1;font-family:var(--display);font-size:22px;margin-top:10px}
+.tabs{grid-template-columns:repeat(5,minmax(0,1fr));max-width:900px}
+@media (max-width:600px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:no-preference){.plan .item.new{animation:flash 1.2s ease-out}@keyframes flash{0%{background:#c9f2d2;transform:scale(1.02)}100%{background:var(--paper);transform:none}}}
+.floatpak{position:fixed;right:18px;bottom:18px;z-index:20;background:linear-gradient(135deg,var(--red),#f07a3a);color:#fff;border-radius:999px;padding:14px 22px;box-shadow:0 8px 24px rgba(232,85,58,.4)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--card);padding:12px 20px;border-radius:14px;font-weight:800;z-index:30;transition:transform .25s;pointer-events:none}
+.toast.on{transform:translateX(-50%) translateY(0)}
+section.panel.childbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:12px 20px}
+.childbar h2{font-size:20px}.childbar .kid{width:54px;height:54px;border-radius:50%;object-fit:cover;border:3px solid var(--sun);background:var(--line)}
+.childbar .fld{display:flex;gap:8px;align-items:center}.childbar .fld label{white-space:nowrap}.childbar #name{width:170px}.childbar #age{width:auto}
+.workrow{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:22px;align-items:start}
+.workrow .col{display:grid;gap:22px;align-content:start}
+@media (max-width:900px){.workrow{grid-template-columns:minmax(0,1fr)}}
+.monly{display:none}
+.gen .pset{grid-column:1/-1}.gen .pset>summary{display:none}
+@media (max-width:760px){
+ .monly{display:flex}
+ body{padding-bottom:84px}
+ .hero-in{padding:12px 16px;gap:12px;flex-wrap:nowrap}.hero .lead,.hero .pills,.hero .deco{display:none}.logo{width:52px;height:52px}.hero h1{font-size:36px}
+ main{padding:12px;gap:14px}
+ section.panel{padding:14px;border-radius:18px;gap:10px}
+ h2{font-size:20px}
+ body[data-mv=home] [data-m]:not([data-m=home]),body[data-mv=odaberi] [data-m]:not([data-m=odaberi]),body[data-mv=paket] [data-m]:not([data-m=paket]){display:none!important}
+ .workrow,.workrow .col,.toprow{display:contents}
+ section.panel.childbar{gap:10px}.childbar h2{width:100%}.childbar #name{width:130px}
+ .tabs{display:flex!important;overflow-x:auto;gap:8px;max-width:none;padding-bottom:4px;scrollbar-width:none}
+ .tab{flex:0 0 auto;grid-auto-flow:column;gap:6px;padding:8px 14px;border-radius:999px;font-size:14px}.tab .ti{font-size:18px}
+ .gens{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+ .gen{grid-template-columns:56px 1fr;padding:10px;gap:10px}.gen .thumb{width:56px;height:79px}.gen p{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .gen .pset{grid-column:1/-1}.gen .pset>summary{display:list-item!important;font-size:14px;color:var(--muted);font-weight:800}
+ .gen .addrow{grid-column:1/-1;display:flex;justify-content:flex-end}
+ .gen .addrow .add{width:100%;min-height:44px;font-size:15px}
+ .previewhead{gap:8px}.previewhead .row button{padding:8px 12px}
+ .paketpanel .previewhead .row{width:100%}.paketpanel #renderBtn{flex:1}
+ .sheets{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+ .sheet{padding:6px}.sheet .row{flex-direction:column;align-items:stretch;gap:6px}.sheet .row .row{flex-direction:row;flex-wrap:wrap;gap:4px}.sheet .row .row button{flex:1;padding:6px 4px;font-size:12px}
+ #pdfBtn,#regenAll{display:none}
+ .mactions{flex-wrap:wrap;gap:8px}.mactions button{flex:1 1 140px;min-height:48px}
+ .floatpak{display:none!important}
+ .toast{bottom:100px}
+ .tabscroll{flex-direction:column;gap:4px;margin-top:-4px}.tsbar{height:6px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}.tsbar span{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,var(--red),var(--sun),var(--blue),var(--green))}.tshint{font-size:12px;color:var(--muted);text-align:right;font-weight:700}
+ [data-m=odaberi] .previewhead .hint{display:none}
+ .mnav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .mnav button{flex:1;background:transparent;color:var(--muted);display:grid;justify-items:center;gap:0;font-size:12px;padding:4px;min-height:54px;border-radius:14px;position:relative}
+ .mnav button span{font-size:22px;line-height:1.2}
+ .mnav button[aria-pressed="true"]{color:var(--ink);background:var(--paper)}
+ .mbadge{position:absolute;top:2px;right:calc(50% - 30px);background:var(--red);color:#fff;border-radius:999px;font-size:11px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+ .ed{padding:12px;gap:12px}.ed canvas{position:static;max-height:55vh;width:auto;max-width:100%;margin:0 auto}
+ dialog#editor{max-width:100vw;width:100vw;max-height:100vh;border-radius:18px 18px 0 0;margin:auto 0 0}
+ footer{display:none}
+}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block!important}}
+footer{max-width:1500px;margin:0 auto;padding:10px 24px 40px;color:var(--muted);font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+@media (prefers-reduced-motion:no-preference){button{transition:transform .08s}button:active{transform:scale(.97)}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <span class="deco" style="left:52%;top:14px" aria-hidden="true">✏️</span><span class="deco" style="right:4%;top:30px" aria-hidden="true">🔢</span><span class="deco" style="right:16%;bottom:6px" aria-hidden="true">🌈</span><span class="deco" style="left:70%;bottom:10px" aria-hidden="true">⭐</span><span class="deco" style="left:40%;bottom:4px" aria-hidden="true">➕</span>
+ <div class="hero-in">
+  <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><path d="M22 30 L18 8 L38 22 Q50 18 62 22 L82 8 L78 30 Q92 52 82 76 Q66 96 50 96 Q34 96 18 76 Q8 52 22 30Z" fill="#4a90e2" stroke="#2b2236" stroke-width="4" stroke-linejoin="round"/><ellipse cx="50" cy="70" rx="20" ry="20" fill="#d6ebff"/><circle cx="36" cy="44" r="14" fill="#fff" stroke="#2b2236" stroke-width="3"/><circle cx="64" cy="44" r="14" fill="#fff" stroke="#2b2236" stroke-width="3"/><circle cx="38" cy="46" r="7" fill="#2b2236"/><circle cx="62" cy="46" r="7" fill="#2b2236"/><circle cx="40" cy="43" r="2.5" fill="#fff"/><circle cx="64" cy="43" r="2.5" fill="#fff"/><path d="M45 56 L55 56 L50 64Z" fill="#ffa53b" stroke="#2b2236" stroke-width="2"/><path d="M60 16 l8 -6 l2 9 z" fill="#ff6fa5" stroke="#2b2236" stroke-width="2"/></svg>
+  <div style="flex:1;min-width:260px">
+   <h1><span class="j">J</span><span class="u">u</span><span class="r">r</span><span class="k">k</span><span class="o">o</span></h1>
+   <p class="lead">Jurko i Sovica slažu listiće za predškolce: pisanje, računanje i izgovor. Svaki put novi listić, s imenom i slikom djeteta, prilagođen dobi od 3 do 7 godina.</p>
+   <div class="pills"><span class="pill">🖍️ Bojanke</span><span class="pill">✏️ Pisanje</span><span class="pill">🔢 Računanje</span><span class="pill">🗣️ Izgovor</span><span class="pill">🍂 Godišnja doba i teme</span><span class="pill">🖨️ PDF za ispis</span></div>
+  </div>
+ </div>
+</header>
+<main>
+ <section class="panel childbar" aria-labelledby="h-dijete">
+    <h2 id="h-dijete"><span class="num n1">1</span>Dijete</h2>
+    <div class="profiles" id="profiles" role="group" aria-label="Odabir djeteta"></div>
+    <img class="big kid" id="photoPrev" alt="">
+    <div class="fld"><label for="name">Ime</label><input id="name" type="text" autocomplete="off"></div>
+    <div class="fld"><label for="age">Dob</label><select id="age"><option value="3-4">3 – 4 godine</option><option value="4-5">4 – 5 godina</option><option value="5-6">5 – 6 godina (predškola)</option><option value="6-7">6 – 7 godina (pred polazak u školu)</option></select></div>
+    <span class="filebtn"><button class="ghost small" type="button">Dodaj sliku</button><input id="photo" type="file" accept="image/*" aria-label="Dodaj sliku djeteta"></span>
+    <button class="ghost small" id="newProfile" type="button">+ Novo dijete</button>
+  </section>
+ <div class="workrow">
+  <div class="col"><section class="panel" aria-labelledby="h-zelja">
+    <h2 id="h-zelja"><span class="num n2">2</span>Što želite vježbati?</h2>
+    <div class="wishbox"><textarea id="wish" placeholder="npr. Lara treba vježbati kose crte i zbrajanje do 5, a teško joj ide glas R."></textarea>
+      <button id="micBtn" class="mic" type="button" aria-pressed="false" aria-label="Izgovori želju"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <p class="hint" id="micHint">Stisnite mikrofon i recite što dijete treba vježbati. Kad završite, listići se slože sami.</p>
+    <div class="row"><button id="planBtn" class="primary" type="button">Složi listiće prema opisu</button></div>
+    <p class="status" id="planStatus" role="status"></p>
+    <details><summary>Glasovne poruke i snimke izgovora</summary>
+      <div style="display:grid;gap:8px;margin-top:8px">
+        <p class="hint">Snimite poruku ili kako dijete izgovara riječi, pa poslušajte napredak kroz tjedne. Snimke ostaju u ovom pregledniku.</p>
+        <div class="row"><button class="small" id="recBtn" type="button" aria-pressed="false">Snimi</button><span class="filebtn"><button class="ghost small" type="button">Dodaj snimku</button><input id="audioIn" type="file" accept="audio/*" capture="user" aria-label="Dodaj snimku"></span><span class="hint" id="recState"></span></div>
+        <div class="audios" id="audios"></div>
+      </div>
+    </details>
+  </section>
+  <section class="panel" aria-labelledby="h-foto">
+    <h2 id="h-foto"><span class="num n3">📷</span>Moje fotografije</h2>
+    <p class="hint">Dodajte svoje fotografije (igračke, ljubimci, obitelj, hrana…) i upišite što je na slici. Onda ih birate kao motiv „📷 Moje fotografije” na bilo kojem listiću, upisujete njihova imena kod „što brojati” ili „vlastite riječi”, ili radite listić „Kartice od mojih fotografija”.</p>
+    <div class="row"><span class="filebtn"><button class="small" type="button">+ Dodaj fotografije</button><input id="fotoIn" type="file" accept="image/*" multiple aria-label="Dodaj fotografije"></span><span class="hint" id="fotoState"></span></div>
+    <div class="fotos" id="fotos"></div>
+  </section></div>
+  <div class="col"><section class="panel paketpanel" id="paketPanel" aria-labelledby="h-paket">
+    <div class="previewhead"><h2 id="h-paket"><span class="num n4">4</span>Paket listića <span class="badge" id="planCount">0</span></h2>
+      <div class="row"><button class="ghost" id="clearPlan" type="button">Isprazni</button><button id="renderBtn" class="primary" type="button">Napravi listiće</button></div></div>
+    <div class="plan" id="plan"></div>
+  </section>
+  <section class="panel" aria-labelledby="h-listici">
+    <div class="previewhead"><h2 id="h-listici"><span class="num n5">5</span>Listići</h2>
+      <div class="row"><button class="ghost" id="regenAll" type="button">Nove verzije svih</button><button id="pdfBtn" class="primary" type="button">Preuzmi PDF</button></div></div>
+    <div class="row monly mactions"><button class="primary" id="mPdf" type="button">⬇️ Preuzmi PDF</button><button id="mShare" type="button">✉️ Pošalji (mail, WhatsApp…)</button><button class="ghost" id="mPrint" type="button">🖨️ Ispiši</button></div>
+    <p class="status" id="pdfStatus" role="status"></p>
+    <div class="sheets" id="sheets"></div>
+  </section></div>
+ </div>
+ <section class="panel" aria-labelledby="h-odaberi">
+    <div class="previewhead"><h2 id="h-odaberi"><span class="num n3">3</span>Odaberite listiće</h2><p class="hint" style="margin:0">Podesite opcije na kartici i kliknite „+ Dodaj u paket”. Paket se puni gore desno.</p></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="tabscroll monly" aria-hidden="true"><div class="tsbar"><span id="tsThumb"></span></div><span class="tshint">povucite ↔ za još</span></div>
+    <div id="guideBox" hidden></div>
+    <div class="gens" id="gens"></div>
+    <details><summary>Kada djeca usvajaju glasove?</summary><div class="sounds" id="sounds" style="margin-top:6px"></div></details>
+  </section>
+</main>
+<button type="button" class="floatpak" id="floatPak" hidden>📦 <span id="floatCount">0</span> u paketu · Napravi listiće</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<nav class="mnav monly" aria-label="Glavni izbornik">
+ <button type="button" data-v="home" aria-pressed="true"><span>🏠</span>Početna</button>
+ <button type="button" data-v="odaberi" aria-pressed="false"><span>🧩</span>Listići</button>
+ <button type="button" data-v="paket" aria-pressed="false"><span>📦</span>Paket <b class="mbadge" id="mBadge">0</b></button>
+</nav>
+<dialog id="editor" aria-labelledby="edH">
+ <div class="ed">
+  <canvas id="edCanvas" width="1654" height="2339" aria-label="Pregled listića: kliknite element za uređivanje" style="touch-action:none;cursor:pointer"></canvas>
+  <div class="edside">
+   <h3 id="edH">Uredi listić</h3>
+   <div class="row"><button class="primary" id="edShuffle" type="button">🎲 Nova verzija</button><button class="ghost" id="edReset" type="button">Vrati</button></div>
+   <div id="edParams" class="gen" style="grid-template-columns:1fr;border:0;padding:0"><div class="params" id="edP"></div></div>
+   <div><label>Boja listića</label><div class="swatches" id="edColors"></div></div>
+   <div><label for="edTitle">Naslov</label><input id="edTitle" type="text" placeholder="ostavi prazno za zadani naslov"></div>
+   <div><label for="edInstr">Uputa</label><textarea id="edInstr" placeholder="ostavi prazno za zadanu uputu" style="min-height:70px"></textarea></div>
+   <label class="check"><input type="checkbox" id="edName" checked> Ime i slika djeteta na listiću</label>
+   <details id="edEls" open><summary>🧩 Elementi na listiću</summary><div id="edObj" style="display:grid;gap:10px;margin-top:8px"></div>
+     <div style="display:grid;gap:6px;margin-top:10px"><label for="edAddTxt">Dodaj novi element</label><input id="edAddTxt" type="text" placeholder="tekst, brojka ili sličica (npr. 3, Bravo!, 🍏, mačka)">
+     <div class="row" id="edAdd"><button type="button" class="ghost small" data-k="kucica">Kućica</button><button type="button" class="ghost small" data-k="krug">Krug</button><button type="button" class="ghost small" data-k="crta">Crta</button><button type="button" class="ghost small" data-k="zvjezdica">Zvjezdica</button><button type="button" class="ghost small" data-k="srce">Srce</button><button type="button" class="ghost small" data-k="slicica">Sličica</button><button type="button" class="ghost small" data-k="tekst">Tekst</button><button type="button" class="ghost small" data-k="trag">Za ocrtavanje</button></div></div></details>
+   <details id="edAudio"><summary>🔊 Poslušaj riječi s listića</summary><p class="hint" id="edVoice"></p><div class="words" id="edWords"></div></details>
+   <div class="row"><button class="primary" id="edSave" type="button">Spremi</button><button class="ghost" id="edCancel" type="button">Odustani</button></div>
+  </div>
+ </div>
+</dialog>
+<footer><span>🦉</span><span>Jurko · listići za vježbu kod kuće i u vrtiću. Imena, slike i snimke ostaju samo na ovom uređaju.</span></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>/*DATA*/</script>
+<script>/*GENS*/</script>
+<script>
+const $=s=>document.querySelector(s);
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+let profiles=LS.get('mv_profiles',null)||[{id:'p1',name:'Lara',age:'5-6',photo:null},{id:'p2',name:'Sara',age:'5-6',photo:null}];
+let curId=LS.get('mv_cur',profiles[0].id); if(!profiles.find(p=>p.id===curId))curId=profiles[0].id;
+let plan=LS.get('mv_plan',null)||[{id:'crte',o:{vrsta:'kose_d'}},{id:'zbrajanje',o:{do:'5'}},{id:'logoped',o:{glas:'R'}}];
+let curCat='pisanje'; let sheets=[]; const imgCache={};
+const cur=()=>profiles.find(p=>p.id===curId);
+function save(){LS.set('mv_profiles',profiles);LS.set('mv_cur',curId);LS.set('mv_plan',plan);}
+function profForDraw(){const p=cur();let img=null;if(p.photo){img=imgCache[p.photo];}return{name:p.name,img};}
+function loadImg(src){return new Promise(res=>{if(!src)return res(null);if(imgCache[src])return res(imgCache[src]);const im=new Image();im.onload=()=>{imgCache[src]=im;res(im);};im.onerror=()=>res(null);im.src=src;});}
+
+// ---- profili ----
+function initialSvg(n){const l=((n||'?').trim()[0]||'?').toUpperCase();return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#ffc43d"/><text x="50" y="66" font-family="sans-serif" font-size="46" font-weight="700" text-anchor="middle" fill="#2b2236">${l}</text></svg>`);}
+function renderProfiles(){
+  const box=$('#profiles');box.innerHTML='';
+  profiles.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed',p.id===curId);
+    b.innerHTML=(p.photo?`<img alt="" src="${p.photo}">`:`<span class="ph">${(p.name||'?')[0]||'?'}</span>`)+`<span></span>`;b.lastChild.textContent=p.name||'Bez imena';
+    b.onclick=()=>{curId=p.id;save();renderProfiles();renderAudios();};box.appendChild(b);});
+  const p=cur();$('#name').value=p.name||'';$('#age').value=p.age||'5-6';$('#photoPrev').src=p.photo||initialSvg(p.name);
+}
+$('#name').oninput=e=>{cur().name=e.target.value;save();renderProfiles();$('#name').focus();};
+$('#age').onchange=e=>{cur().age=e.target.value;save();renderGens();};
+$('#newProfile').onclick=()=>{const p={id:'p'+Date.now(),name:'',age:'5-6',photo:null};profiles.push(p);curId=p.id;save();renderProfiles();renderAudios();$('#name').focus();};
+$('#photo').onchange=async e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);const im=await loadImg(url);if(!im)return;
+  const c=document.createElement('canvas');c.width=c.height=360;const s=Math.max(360/im.width,360/im.height);const g=c.getContext('2d');g.drawImage(im,(360-im.width*s)/2,(360-im.height*s)/2,im.width*s,im.height*s);
+  cur().photo=c.toDataURL('image/jpeg',0.85);URL.revokeObjectURL(url);await loadImg(cur().photo);save();renderProfiles();e.target.value='';};
+
+// ---- zvučne snimke (IndexedDB) ----
+let idb=null;function openDB(){return new Promise(res=>{try{const r=indexedDB.open('mv_audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('a',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);}catch(e){res(null);}});}
+async function audioAll(){if(!idb)return[];return new Promise(res=>{try{const q=idb.transaction('a').objectStore('a').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([]);}catch(e){res([]);}});}
+async function renderAudios(){const box=$('#audios');const all=(await audioAll()).filter(a=>a.pid===curId).sort((a,b)=>b.t-a.t);box.innerHTML=all.length?'':'<p class="empty">Još nema snimki za ovo dijete.</p>';
+  all.forEach(a=>{const d=document.createElement('div');d.className='a';const au=document.createElement('audio');au.controls=true;au.src=URL.createObjectURL(a.blob);
+    const s=document.createElement('span');s.textContent=new Date(a.t).toLocaleDateString('hr-HR');const del=document.createElement('button');del.className='ghost small';del.type='button';del.textContent='Obriši';
+    del.onclick=()=>{try{idb.transaction('a','readwrite').objectStore('a').delete(a.id).onsuccess=renderAudios;}catch(e){}};d.append(s,au,del);box.appendChild(d);});}
+$('#audioIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!idb){$('#planStatus').textContent='Snimke se ne mogu spremiti u ovom pregledniku.';return;}
+  try{idb.transaction('a','readwrite').objectStore('a').put({id:'a'+Date.now(),pid:curId,t:Date.now(),blob:f}).onsuccess=renderAudios;}catch(err){} e.target.value='';};
+
+// ---- izbor vježbi ----
+function renderTabs(){const t=$('#tabs');t.innerHTML='';[['sve','Sve'],...CATS].forEach(([id,lab])=>{const b=document.createElement('button');b.type='button';b.className='tab';b.dataset.cat=id;b.role='tab';b.setAttribute('aria-selected',id===curCat);b.innerHTML=`<span class="ti" aria-hidden="true">${{sve:'🌈',bojanje:'🖍️',pisanje:'✏️',racunanje:'🔢',izgovor:'🗣️'}[id]}</span><span></span>`;b.lastChild.textContent=lab;b.onclick=()=>{curCat=id;renderTabs();renderGens();renderGuide();};t.appendChild(b);});}
+function paramInput(gid,pr,val){const w=document.createElement('div');const id=`p-${gid}-${pr.key}`;const l=document.createElement('label');l.htmlFor=id;l.textContent=pr.label;w.appendChild(l);let el;
+  if(pr.opts){el=document.createElement('select');pr.opts.forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;el.appendChild(o);});}
+  else{el=document.createElement('input');el.type=pr.type==='num'?'number':'text';if(pr.hint)el.placeholder=pr.hint;}
+  el.id=id;el.value=val??pr.def;w.appendChild(el);return [w,el];}
+const thumbCache={};let thumbQ=[],thumbBusy=false;
+function queueThumb(gid,c){const key=gid+'|'+(cur().age||'5-6');if(thumbCache[key]){c.getContext('2d').drawImage(thumbCache[key],0,0,c.width,c.height);return;}thumbQ.push([gid,c,key]);if(!thumbBusy)pumpThumbs();}
+async function pumpThumbs(){thumbBusy=true;await fontsReady();while(thumbQ.length){const [gid,c,key]=thumbQ.shift();if(!thumbCache[key]){const big=document.createElement('canvas');big.width=PW;big.height=PH;const o={age:cur().age||'5-6',_page:0};GENS[gid].params.forEach(q=>o[q.key]=q.def);if(o.motiv==='auto')o.motiv=currentSeason();
+    try{GENS[gid].draw(big.getContext('2d'),o,rngFrom(7),{name:cur().name||'Ime',img:null});}catch(e){}const sm=document.createElement('canvas');sm.width=168;sm.height=238;const sx=sm.getContext('2d');sx.imageSmoothingQuality='high';sx.drawImage(big,0,0,168,238);thumbCache[key]=sm;}
+  c.getContext('2d').drawImage(thumbCache[key],0,0,c.width,c.height);await new Promise(r=>setTimeout(r,0));}thumbBusy=false;}
+function isMobile(){return window.matchMedia('(max-width:760px)').matches;}
+function renderGens(){const box=$('#gens');box.innerHTML='';let lastSub='',lastCat='';
+  Object.entries(GENS).filter(([,g])=>curCat==='sve'||g.cat===curCat).forEach(([gid,g])=>{
+    if(curCat==='sve'&&g.cat!==lastCat){const c=document.createElement('h3');c.className='cathead';c.style.color=CAT_COL[g.cat];c.textContent=({bojanje:'🖍️ Bojanje',pisanje:'✏️ Pisanje',racunanje:'🔢 Računanje',izgovor:'🗣️ Izgovor'}[g.cat])||((CATS.find(x=>x[0]===g.cat)||[0,g.cat])[1]);box.appendChild(c);lastCat=g.cat;lastSub='';}
+    if(g.sub!==lastSub){const s=document.createElement('div');s.className='sub';s.textContent=g.sub;box.appendChild(s);lastSub=g.sub;}
+    const d=document.createElement('div');d.className='gen';d.dataset.cat=g.cat;d.innerHTML=`<canvas class="thumb" width="168" height="238" aria-hidden="true"></canvas><div class="body"><b></b><p></p></div><div class="params"></div>`;d.querySelector('b').textContent=g.label;d.querySelector('p').textContent=g.desc;queueThumb(gid,d.querySelector('canvas'));
+    const ps0=d.querySelector('.params');const det=document.createElement('details');det.className='pset';det.open=!isMobile();det.innerHTML='<summary>➕ Dodatne opcije</summary>';const ps=document.createElement('div');ps.className='params';det.appendChild(ps);ps0.replaceWith(det);if(!g.params.length)det.hidden=true;const els={};g.params.forEach(pr=>{const [w,el]=paramInput(gid,pr);els[pr.key]=el;ps.appendChild(w);});
+    const add=document.createElement('button');add.type='button';add.className='small add';add.textContent='+ Dodaj u paket';
+    add.onclick=()=>{const o={};for(const k in els)o[k]=els[k].value;plan.push({id:gid,o});save();renderPlan(true);toast(`✓ Dodano u paket: ${g.label}`);add.textContent='Dodano ✓';setTimeout(()=>add.textContent='+ Dodaj u paket',1200);};
+    if(isMobile()){const ar=document.createElement('div');ar.className='addrow';ar.appendChild(add);d.appendChild(ar);}else ps.appendChild(add);box.appendChild(d);});}
+function describe(it){const g=GENS[it.id];const extra=g.params.map(pr=>{const v=it.o[pr.key];if(v==null||v===''||v===pr.def)return'';const opt=pr.opts&&pr.opts.find(x=>x[0]==v);return `${pr.label.toLowerCase()}: ${opt?opt[1]:v}`;}).filter(Boolean).join(', ');return g.label+(extra?` (${extra})`:'');}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.tm);toast.tm=setTimeout(()=>el.classList.remove('on'),1800);}
+let paketVisible=true;
+function updCounts(){if(!$('#planCount'))return;if($('#mBadge'))$('#mBadge').textContent=plan.length;$('#planCount').textContent=plan.length;$('#floatCount').textContent=plan.length;$('#floatPak').hidden=!plan.length||paketVisible;}
+function renderPlan(flash){const box=$('#plan');box.innerHTML='';updCounts();if(!plan.length){box.innerHTML='<p class="empty">Paket je prazan. Opišite želju ili dodajte listiće iz popisa ispod.</p>';return;}
+  plan.forEach((it,i)=>{const g=GENS[it.id];if(!g)return;const d=document.createElement('div');d.className='item';d.innerHTML=`<span class="dot" style="background:${CAT_COL[g.cat]}"></span><span></span>`;d.children[1].textContent=describe(it);
+    const rm=document.createElement('button');rm.type='button';rm.className='ghost small';rm.textContent='Ukloni';rm.onclick=()=>{plan.splice(i,1);save();renderPlan();};d.appendChild(rm);if(flash&&i===plan.length-1){d.classList.add('new');setTimeout(()=>d.scrollIntoView({block:'nearest',behavior:'smooth'}),30);}box.appendChild(d);});}
+try{new IntersectionObserver(es=>{paketVisible=es[0].isIntersecting;updCounts();}).observe(document.getElementById('paketPanel'));}catch(e){}
+document.getElementById('floatPak').onclick=async()=>{await renderAll();document.getElementById('h-listici').scrollIntoView({behavior:'smooth'});};
+$('#clearPlan').onclick=()=>{plan=[];save();renderPlan();};
+
+// ---- crtanje listića ----
+async function fontsReady(){try{await Promise.all(['700 60px Andika','400 40px Andika'].map(f=>document.fonts.load(f)));}catch(e){}}
+function drawSheet(sh,cv){const ctx=(cv||sh.canvas).getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,PW,PH);const o=Object.assign({age:cur().age||'5-6'},sh.o,{_page:sh.page});if(o.motiv==='auto'||(o.motiv===undefined&&GENS[sh.id].params.some(q=>q.key==='motiv')))o.motiv=currentSeason();
+  SHEET_OVR=sh.o._ovr||null;CUR_WORDS=[];REC=[];
+  try{GENS[sh.id].draw(ctx,o,rngFrom(sh.seed),profForDraw());sh.words=CUR_WORDS.slice();const base=REC;REC=null;
+    const key=sh.seed+'|'+(cur().age||'')+'|'+JSON.stringify(Object.assign({},sh.o,{_ovr:undefined}));
+    if(sh.objKey!==key){sh.objs=[...base,...(sh.objs||[]).filter(x=>x.user)];sh.objKey=key;}
+    sh.objs.forEach(ob=>drawObj(ctx,ob));}catch(err){REC=null;ctx.fillStyle='#fff';ctx.fillRect(0,0,PW,PH);txt(ctx,'Ovaj listić se nije uspio nacrtati.',PW/2,PH/2,50,'#c00','center');console.error(err);}SHEET_OVR=null;}
+async function renderAll(){await fontsReady();await photosReady();if(cur().photo)await loadImg(cur().photo);const box=$('#sheets');box.innerHTML='';sheets=[];
+  if(!plan.length){box.innerHTML='<p class="empty">Dodajte vježbe u paket pa kliknite „Napravi listiće”.</p>';return;}
+  plan.forEach(it=>{const n=pagesFor(it.id,it.o,cur());for(let pg=0;pg<n;pg++){const c=document.createElement('canvas');c.width=PW;c.height=PH;const sv=it.saved&&it.saved[pg];const sh=sv?{id:it.id,o:JSON.parse(JSON.stringify(sv.o)),page:pg,seed:sv.seed,objs:JSON.parse(JSON.stringify(sv.objs||[])),objKey:sv.objKey,canvas:c,item:it}:{id:it.id,o:JSON.parse(JSON.stringify(it.o)),page:pg,seed:(Math.random()*1e9)|0,canvas:c,item:it};sheets.push(sh);
+    const w=document.createElement('div');w.className='sheet';const row=document.createElement('div');row.className='row';const lab=document.createElement('span');lab.className='hint';lab.textContent=GENS[it.id].label+(n>1?` ${pg+1}/${n}`:'')+(sv?' · ✓ spremljeno':'');sh.lab=lab;
+    const nb=document.createElement('button');nb.type='button';nb.className='ghost small';nb.textContent='Nova verzija';nb.onclick=()=>{if(sh.item&&sh.item.saved&&sh.item.saved[sh.page]&&!confirm('Ovaj listić ste uredili i spremili. Napraviti potpuno novu verziju?'))return;sh.seed=(Math.random()*1e9)|0;sh.objs=null;sh.objKey=null;sh.o=JSON.parse(JSON.stringify(sh.item?sh.item.o:sh.o));if(sh.item&&sh.item.saved){delete sh.item.saved[sh.page];save();}sh.lab.textContent=sh.lab.textContent.replace(' · ✓ spremljeno','');drawSheet(sh);};
+    const eb=document.createElement('button');eb.type='button';eb.className='small';eb.textContent='✏️ Uredi';eb.onclick=()=>openEditor(sh);c.onclick=()=>openEditor(sh);c.title='Klikni za uređivanje';
+    const rb=document.createElement('button');rb.type='button';rb.className='ghost small';rb.textContent='Ukloni';rb.onclick=()=>{sheets=sheets.filter(s=>s!==sh);w.remove();};
+    const btns=document.createElement('div');btns.className='row';btns.append(eb,nb,rb);row.append(lab,btns);w.append(c,row);box.appendChild(w);drawSheet(sh);}});
+  $('#pdfStatus').textContent=`${sheets.length} ${sheets.length===1?'listić':(sheets.length<5?'listića':'listića')} spremno za ispis.`;}
+$('#renderBtn').onclick=async()=>{await renderAll();if(isMobile()&&window.setMView){setMView('paket');setTimeout(()=>document.getElementById('h-listici').scrollIntoView({behavior:'smooth'}),300);}};$('#regenAll').onclick=()=>{let kept=0;sheets.forEach(s=>{if(s.item&&s.item.saved&&s.item.saved[s.page]){kept++;return;}s.seed=(Math.random()*1e9)|0;drawSheet(s);});$('#pdfStatus').textContent=kept?`Nove verzije su napravljene. ${kept} spremljen${kept===1?'i listić je ostao':'a listića su ostala'} kakv${kept===1?'':'a'} ste ih uredili.`:'Nove verzije su napravljene.';};
+
+// ---- mobitel: prikazi, dijeljenje, ispis ----
+(function(){const map={home:['h-dijete','h-zelja','h-foto'],odaberi:['h-odaberi'],paket:['h-paket','h-listici']};
+  for(const v in map)map[v].forEach(id=>{const el=document.getElementById(id);const s=el&&el.closest('section');if(s)s.dataset.m=v;});
+  document.body.dataset.mv='home';
+  window.setMView=v=>{document.body.dataset.mv=v;document.querySelectorAll('.mnav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>window.updTS&&window.updTS(),60);};
+  document.querySelectorAll('.mnav button').forEach(b=>b.onclick=()=>setMView(b.dataset.v));
+  let wasM=isMobile();window.addEventListener('resize',()=>{const m=isMobile();if(m!==wasM){wasM=m;renderGens();}});})();
+async function buildPdf(){if(!sheets.length){toast('Prvo napravite listiće.');return null;}if(!window.jspdf){toast('Alat za PDF se nije učitao. Osvježite stranicu.');return null;}
+  const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true});sheets.forEach((s,i)=>{if(i)doc.addPage();doc.addImage(s.canvas.toDataURL('image/jpeg',0.9),'JPEG',0,0,210,297);});
+  const nm=`listici_${(cur().name||'dijete').replace(/[^\wčćžšđČĆŽŠĐ-]+/g,'_')}.pdf`;return {doc,nm,blob:doc.output('blob')};}
+$('#mPdf').onclick=()=>$('#pdfBtn').click();
+$('#mShare').onclick=async()=>{const p=await buildPdf();if(!p)return;const file=new File([p.blob],p.nm,{type:'application/pdf'});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Listići za vježbu',text:`Listići za ${cur().name||'dijete'} (Jurko)`});$('#pdfStatus').textContent='Poslano.';return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  $('#pdfStatus').textContent='Ovaj preglednik ne može izravno slati datoteke. PDF se preuzima, a otvorit će se mail u koji ga možete priložiti.';try{p.doc.save(p.nm);}catch(e){}
+  setTimeout(()=>{location.href='mailto:?subject='+encodeURIComponent('Listići za vježbu')+'&body='+encodeURIComponent('U privitku su listići iz aplikacije Jurko (https://jurko.pages.dev).');},800);};
+$('#mPrint').onclick=async()=>{if(!sheets.length){toast('Prvo napravite listiće.');return;}let area=document.getElementById('printArea');if(area)area.remove();area=document.createElement('div');area.id='printArea';area.style.display='none';
+  const st=document.createElement('style');st.textContent='@page{size:A4;margin:0}#printArea img{display:block;width:210mm;height:297mm;page-break-after:always;break-after:page}';area.appendChild(st);
+  for(const s of sheets){const im=new Image();im.src=s.canvas.toDataURL('image/jpeg',0.92);im.alt='';area.appendChild(im);}document.body.appendChild(area);
+  await Promise.all([...area.querySelectorAll('img')].map(im=>im.decode().catch(()=>{})));window.print();setTimeout(()=>area.remove(),1500);};
+
+(function(){const t=$('#tabs'),th=$('#tsThumb');if(!t||!th)return;const upd=()=>{const w=t.scrollWidth,c=t.clientWidth;const box=th.parentElement.parentElement;if(w<=c+2){box.style.visibility='hidden';return;}box.style.visibility='visible';th.style.width=(c/w*100)+'%';th.style.left=(t.scrollLeft/w*100)+'%';};t.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);new MutationObserver(upd).observe(t,{childList:true});try{new ResizeObserver(upd).observe(t);}catch(e){}window.updTS=upd;setTimeout(upd,300);})();
+// ---- moje fotografije ----
+function loadPhotos(){try{PHOTOS=JSON.parse(localStorage.getItem('jurko_foto')||'[]');}catch(e){PHOTOS=[];}PHOTOS.forEach(ph=>{const im=new Image();im.src=ph.src;PHOTO_IMG[ph.id]=im;});}
+function savePhotos(){try{localStorage.setItem('jurko_foto',JSON.stringify(PHOTOS));$('#fotoState').textContent='';return true;}catch(e){$('#fotoState').textContent='Nema više mjesta u pregledniku. Obrišite neku fotografiju.';return false;}}
+function photosReady(){return Promise.all(PHOTOS.map(ph=>{const im=PHOTO_IMG[ph.id];return im&&!im.complete?new Promise(r=>{im.onload=im.onerror=r;}):null;}));}
+function renderPhotos(){const box=$('#fotos');box.innerHTML='';if(!PHOTOS.length){box.innerHTML='<p class="hint">Još nema fotografija.</p>';return;}
+  PHOTOS.forEach((ph,i)=>{const d=document.createElement('div');d.className='foto';const im=document.createElement('img');im.src=ph.src;im.alt=ph.name||'fotografija';const inp=document.createElement('input');inp.type='text';inp.value=ph.name||'';inp.placeholder='što je na slici?';inp.setAttribute('aria-label','Naziv fotografije');
+    inp.onchange=()=>{ph.name=inp.value.trim();savePhotos();Object.keys(thumbCache).forEach(k=>delete thumbCache[k]);};const rm=document.createElement('button');rm.type='button';rm.className='ghost small';rm.textContent='Obriši';rm.onclick=()=>{PHOTOS.splice(i,1);savePhotos();renderPhotos();};
+    const row=document.createElement('div');row.className='row';row.append(rm);d.append(im,inp,row);box.appendChild(d);});}
+$('#fotoIn').onchange=async e=>{const files=[...e.target.files];for(const f of files){const url=URL.createObjectURL(f);const im=await loadImg(url);if(!im)continue;const S=360;const c=document.createElement('canvas');c.width=c.height=S;const k=Math.max(S/im.width,S/im.height);c.getContext('2d').drawImage(im,(S-im.width*k)/2,(S-im.height*k)/2,im.width*k,im.height*k);
+    const ph={id:'f'+Date.now()+Math.floor(Math.random()*999),name:f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').replace(/^(IMG|DSC|PXL)\s*\d*/i,'').trim().toLowerCase(),src:c.toDataURL('image/jpeg',0.82)};const pi=new Image();pi.src=ph.src;PHOTO_IMG[ph.id]=pi;PHOTOS.push(ph);URL.revokeObjectURL(url);}
+  if(!savePhotos())PHOTOS.splice(PHOTOS.length-files.length);renderPhotos();e.target.value='';};
+loadPhotos();renderPhotos();
+
+// ---- uređivanje listića ----
+const ED_COLS=['#e8553a','#2f7fd1','#2e9b57','#9c4dcc','#e5468a','#e09a00','#14a3a3','#2b2236'];let edSh=null,edS=null,edSel=-1,edAll=false;
+function clone(x){return JSON.parse(JSON.stringify(x));}
+function edDraw(){const cv=$('#edCanvas');drawSheet(edS,cv);renderWords(edS.words||[]);const ctx=cv.getContext('2d');
+  if(edSel>=0&&edS.objs[edSel]){const targets=edAll?edS.objs.filter(x=>sameKind(x,edS.objs[edSel])):[edS.objs[edSel]];targets.forEach(ob=>{const [x,y,w,hh]=objBox(ob);ctx.save();ctx.setLineDash([14,10]);ctx.lineWidth=6;ctx.strokeStyle='#ff2d87';ctx.strokeRect(x-12,y-12,w+24,hh+24);ctx.restore();});
+    const [x,y,w]=objBox(edS.objs[edSel]);edX={x:x+w+12,y:y-12,r:34};ctx.save();ctx.beginPath();ctx.arc(edX.x,edX.y,edX.r,0,7);ctx.fillStyle='#e53935';ctx.fill();ctx.lineWidth=5;ctx.strokeStyle='#fff';ctx.stroke();ctx.lineWidth=8;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(edX.x-13,edX.y-13);ctx.lineTo(edX.x+13,edX.y+13);ctx.moveTo(edX.x+13,edX.y-13);ctx.lineTo(edX.x-13,edX.y+13);ctx.stroke();ctx.restore();}else edX=null;
+  renderObjPanel();}
+function openEditor(sh){edSh=sh;edS={id:sh.id,o:clone(sh.o),page:sh.page,seed:sh.seed,objs:clone(sh.objs||[]),objKey:sh.objKey};edS.o._ovr=edS.o._ovr||{};edSel=-1;const g=GENS[sh.id];$('#edH').textContent='Uredi: '+g.label;
+  const box=$('#edP');box.innerHTML='';g.params.forEach(pr=>{const [w,el]=paramInput('ed',pr,edS.o[pr.key]);el.id='ed-'+pr.key;w.querySelector('label').htmlFor=el.id;let tm=null;const apply=()=>{edS.o[pr.key]=el.value;edSel=-1;edDraw();};el.onchange=apply;if(el.tagName==='INPUT')el.oninput=()=>{clearTimeout(tm);tm=setTimeout(apply,350);};box.appendChild(w);});
+  const sw=$('#edColors');sw.innerHTML='';[null,...ED_COLS].forEach(c=>{const b=document.createElement('button');b.type='button';b.style.background=c||'conic-gradient(#e8553a 0 33%,#2f7fd1 0 66%,#2e9b57 0)';b.setAttribute('aria-label',c?'Boja '+c:'Zadana boja');b.setAttribute('aria-pressed',String((edS.o._ovr.col||null)===c));b.onclick=()=>{edS.o._ovr.col=c||undefined;[...sw.children].forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');edDraw();};sw.appendChild(b);});
+  $('#edTitle').value=edS.o._ovr.title||'';$('#edInstr').value=edS.o._ovr.instr||'';$('#edName').checked=!edS.o._ovr.noName;
+  $('#edTitle').oninput=e=>{edS.o._ovr.title=e.target.value.trim()||undefined;edDraw();};$('#edInstr').oninput=e=>{edS.o._ovr.instr=e.target.value.trim()||undefined;edDraw();};$('#edName').onchange=e=>{edS.o._ovr.noName=!e.target.checked||undefined;edDraw();};
+  edDraw();$('#editor').showModal();}
+$('#edShuffle').onclick=()=>{edS.seed=(Math.random()*1e9)|0;edSel=-1;edDraw();};
+$('#edReset').onclick=()=>{if(edSh)openEditor(edSh);};
+$('#edCancel').onclick=()=>$('#editor').close();
+$('#edSave').onclick=()=>{Object.assign(edSh,{o:edS.o,seed:edS.seed,objs:edS.objs,objKey:edS.objKey});drawSheet(edSh);
+  if(edSh.item){edSh.item.saved=edSh.item.saved||{};edSh.item.saved[edSh.page]={o:edSh.o,seed:edSh.seed,objs:edSh.objs,objKey:edSh.objKey};save();if(edSh.lab&&!edSh.lab.textContent.includes('spremljeno'))edSh.lab.textContent+=' · ✓ spremljeno';}
+  $('#editor').close();$('#pdfStatus').textContent='Spremljeno. Listić ostaje ovakav i kad ponovno otvorite aplikaciju ili kliknete „Napravi listiće”.';};
+// odabir i pomicanje elemenata
+function cvPt(e){const cv=$('#edCanvas'),b=cv.getBoundingClientRect();return [(e.clientX-b.left)*PW/b.width,(e.clientY-b.top)*PH/b.height];}
+function hit(x,y){for(let i=edS.objs.length-1;i>=0;i--){const ob=edS.objs[i];if(ob.hidden&&!ob.user)continue;const [bx,by,w,hh]=objBox(ob);const pad=Math.max(0,60-w)/2;if(x>=bx-pad&&x<=bx+w+pad&&y>=by-pad&&y<=by+hh+pad)return i;}return -1;}
+let drag=null,edX=null;
+function delSel(){if(edSel<0)return;targets().forEach(o=>{if(o.user){const i=edS.objs.indexOf(o);if(i>=0)edS.objs.splice(i,1);}else o.hidden=true;});edSel=-1;edDraw();}
+document.addEventListener('keydown',e=>{if(!$('#editor').open||edSel<0)return;if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();delSel();}});
+$('#edCanvas').addEventListener('pointerdown',e=>{const [x,y]=cvPt(e);if(edX&&Math.hypot(x-edX.x,y-edX.y)<=edX.r+10){delSel();return;}const i=hit(x,y);edSel=i;if(i>=0){drag={i,dx:x-edS.objs[i].x,dy:y-edS.objs[i].y,moved:false};$('#edCanvas').setPointerCapture(e.pointerId);}edDraw();});
+$('#edCanvas').addEventListener('pointermove',e=>{if(!drag)return;const [x,y]=cvPt(e);const ob=edS.objs[drag.i];ob.x=x-drag.dx;ob.y=y-drag.dy;drag.moved=true;edDraw();});
+$('#edCanvas').addEventListener('pointerup',()=>{drag=null;});
+function targets(){if(edSel<0)return [];const s=edS.objs[edSel];return edAll?edS.objs.filter(x=>sameKind(x,s)):[s];}
+function renderObjPanel(){const box=$('#edObj');box.innerHTML='';const s=edS.objs[edSel];
+  if(!s){box.innerHTML='<p class="hint">Kliknite na sličicu, kućicu, oznaku ili natpis (npr. „Miš ide do bundeve”) da ga promijenite. Bundevu zamijenite sirom, a natpis prepravite u „Miš ide do sira”. Povucite element mišem ili prstom da ga pomaknete.</p>';return;}
+  const name=s.t==='emoji'?'Sličica '+s.ch:s.t==='box'?((BOX_KINDS.find(k=>k[0]===(s.kind||'kucica'))||['','Element'])[1]):s.t==='tekst'?'Tekst':'Oznaka';
+  const head=document.createElement('div');head.className='row';head.innerHTML=`<b style="flex:1"></b>`;head.firstChild.textContent='Odabrano: '+name;box.appendChild(head);
+  const all=document.createElement('label');all.className='check';all.innerHTML='<input type="checkbox"> Promijeni sve iste na listiću';all.firstChild.checked=edAll;all.firstChild.onchange=e=>{edAll=e.target.checked;edDraw();};box.appendChild(all);
+  // boje
+  const cl=document.createElement('div');cl.innerHTML='<label>Boja</label>';const sw=document.createElement('div');sw.className='swatches';TINTS.forEach(([c,l])=>{const b=document.createElement('button');b.type='button';b.title=l;b.setAttribute('aria-label',l);b.style.background=c||'conic-gradient(#e53935 0 25%,#43a047 0 50%,#fdd835 0 75%,#1e88e5 0)';b.onclick=()=>{targets().forEach(o=>{o.col=c||undefined;if(o.t==='box'&&c)o.fill=undefined;});edDraw();};sw.appendChild(b);});cl.appendChild(sw);box.appendChild(cl);
+  const alt=document.createElement('div');alt.className='row';const a1=document.createElement('select'),a2=document.createElement('select');[a1,a2].forEach((sel,k)=>{TINTS.slice(1).forEach(([c,l])=>{const op=document.createElement('option');op.value=c;op.textContent=l;sel.appendChild(op);});sel.value=TINTS[k?2:1][0];sel.style.flex='1';sel.setAttribute('aria-label',k?'Druga boja':'Prva boja');});
+  const ab=document.createElement('button');ab.type='button';ab.className='ghost small';ab.textContent='Naizmjenično';ab.onclick=()=>{edS.objs.filter(x=>sameKind(x,s)).forEach((o,i)=>o.col=i%2?a2.value:a1.value);edDraw();};alt.append(a1,a2,ab);box.appendChild(alt);
+  // pretvori u
+  if(s.t==='box'||s.t==='emoji'){const kd=document.createElement('div');kd.innerHTML='<label>Pretvori u</label>';const r=document.createElement('div');r.className='row';
+    BOX_KINDS.forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.className='ghost small';b.textContent=l;b.onclick=()=>{targets().forEach(o=>{o.t='box';o.kind=k;if(k==='prazno')o.hidden=true;else o.hidden=false;});edDraw();};r.appendChild(b);});
+    if(s.t==='box'){const fb=document.createElement('button');fb.type='button';fb.className='ghost small';fb.textContent='Oboji unutra';fb.onclick=()=>{targets().forEach(o=>o.fill=o.fill?undefined:((o.col||'#ffd166')+'55'));edDraw();};r.appendChild(fb);}
+    kd.appendChild(r);box.appendChild(kd);}
+  // zamijeni sličicu
+  const ed=document.createElement('div');ed.innerHTML='<label for="edEmo">Zamijeni sličicom (emoji ili riječ, npr. „zelena jabuka”, „🍏”, „auto”)</label>';const inp=document.createElement('input');inp.type='text';inp.id='edEmo';inp.placeholder='🍏 ili jabuka';const rr=document.createElement('div');rr.className='row';rr.style.flexWrap='nowrap';inp.style.flex='1';
+  const zb=document.createElement('button');zb.type='button';zb.className='small';zb.textContent='Zamijeni';zb.onclick=()=>{let v=inp.value.trim();if(!v)return;const map={'zelena jabuka':'🍏','crvena jabuka':'🍎'};const ch=map[v.toLowerCase()]||parseCustom(v)[0];if(!ch){inp.value='';inp.placeholder='Nisam prepoznao tu riječ';return;}targets().forEach(o=>{if(o.t==='emoji')o.ch=ch;else{o.t='box';o.kind='slicica';o.ch=ch;o.hidden=false;}});edDraw();};
+  rr.append(inp,zb);ed.appendChild(rr);const quick=document.createElement('div');quick.className='row';['🍏','🍎','🍐','🍊','⭐','❤️','🌸','🐞','🚗','🐶','🐱','⚽'].forEach(ch=>{const b=document.createElement('button');b.type='button';b.className='ghost small';b.textContent=ch;b.onclick=()=>{targets().forEach(o=>{if(o.t==='emoji')o.ch=ch;else{o.t='box';o.kind='slicica';o.ch=ch;o.hidden=false;}});edDraw();};quick.appendChild(b);});ed.appendChild(quick);box.appendChild(ed);
+  if(s.t==='tekst'){const td=document.createElement('div');td.innerHTML='<label for="edTxt">Tekst</label>';const ti=document.createElement('input');ti.type='text';ti.id='edTxt';ti.value=s.txt;ti.oninput=()=>{s.txt=ti.value;edDraw();setTimeout(()=>{const x=$('#edTxt');if(x){x.focus();x.setSelectionRange(x.value.length,x.value.length);}},0);};td.appendChild(ti);box.insertBefore(td,box.children[2]);}
+  if(PHOTOS.length){const pq=document.createElement('div');pq.className='row';PHOTOS.slice(0,12).forEach(ph=>{const b=document.createElement('button');b.type='button';b.className='ghost small';b.style.padding='2px';b.innerHTML='<img alt="" style="width:34px;height:34px;border-radius:8px;object-fit:cover;display:block">';b.firstChild.src=ph.src;b.title=ph.name;b.setAttribute('aria-label','Moja fotografija: '+(ph.name||''));b.onclick=()=>{targets().forEach(o=>{if(o.t==='emoji')o.ch=photoTok(ph);else{o.t='box';o.kind='slicica';o.ch=photoTok(ph);o.hidden=false;}});edDraw();};pq.appendChild(b);});box.appendChild(pq);}
+  // veličina, kopiraj, obriši
+  const act=document.createElement('div');act.className='row';[['➖ Manje',()=>targets().forEach(o=>o.s*=0.85)],['➕ Veće',()=>targets().forEach(o=>o.s*=1.15)],['⧉ Kopiraj',()=>{const c=clone(s);c.x+=60;c.y+=60;c.user=true;edS.objs.push(c);edSel=edS.objs.length-1;}],['🗑️ Obriši',()=>{delSel();}]].forEach(([l,fn])=>{const b=document.createElement('button');b.type='button';b.className='ghost small';b.textContent=l;b.onclick=()=>{fn();edDraw();};act.appendChild(b);});box.appendChild(act);}
+// dodavanje novih elemenata
+function addObj(o){o.user=true;o.x=PW/2;o.y=PH/2;edS.objs.push(o);edSel=edS.objs.length-1;edAll=false;edDraw();}
+$('#edAdd').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;const v=$('#edAddTxt').value.trim();
+  if(k==='slicica'){const ch=parseCustom(v||'⭐')[0]||'⭐';addObj({t:'emoji',ch,s:160});}
+  else if(k==='tekst')addObj({t:'tekst',txt:v||'Bravo!',s:90,col:INK});
+  else if(k==='trag')addObj({t:'tekst',txt:v||'1',s:420,tocke:true,col:GREY});
+  else addObj({t:'box',kind:k,s:150,col:INK});});
+
+// ---- izgovor riječi (glas na uređaju) ----
+let hrVoice=null;function pickVoice(){try{const vs=speechSynthesis.getVoices();hrVoice=vs.find(v=>/^hr/i.test(v.lang))||vs.find(v=>/^(sr|bs)/i.test(v.lang))||null;}catch(e){}}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function say(parts,rate){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();parts.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang='hr-HR';if(hrVoice)u.voice=hrVoice;u.rate=rate||0.85;speechSynthesis.speak(u);});}
+function renderWords(ws){const box=$('#edWords');box.innerHTML='';const has='speechSynthesis' in window;
+  $('#edVoice').textContent=!has?'Ovaj preglednik ne može izgovarati riječi.':hrVoice?'Riječi izgovara hrvatski glas s ovog uređaja.':'Na uređaju nije pronađen hrvatski glas, pa izgovor može zvučati strano. Hrvatski glas možete dodati u postavkama jezika i govora.';
+  if(!ws.length){box.innerHTML='<p class="hint">Na ovom listiću nema riječi za slušanje.</p>';return;}
+  ws.forEach(w=>{const d=document.createElement('div');d.className='w';const s=document.createElement('span');s.textContent=(w.e?w.e+' ':'')+w.w;d.appendChild(s);
+    [['🔊 Riječ',()=>say([w.w],0.85)],['👏 Slogovi',()=>say(w.syl,0.6)],['🔤 Glasovi',()=>say(w.g.map(x=>x.toLowerCase()),0.5)]].forEach(([l,fn])=>{const b=document.createElement('button');b.type='button';b.className='ghost small';b.textContent=l;b.disabled=!has;b.onclick=fn;d.appendChild(b);});box.appendChild(d);});}
+
+// ---- PDF ----
+let downloads=null;
+$('#pdfBtn').onclick=async()=>{if(!sheets.length){$('#pdfStatus').textContent='Prvo napravite listiće.';return;}
+  if(!window.jspdf){$('#pdfStatus').textContent='Alat za PDF se nije učitao. Osvježite stranicu.';return;}
+  $('#pdfStatus').textContent='Pripremam PDF…';const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true});
+  sheets.forEach((s,i)=>{if(i)doc.addPage();doc.addImage(s.canvas.toDataURL('image/jpeg',0.9),'JPEG',0,0,210,297);});
+  const blob=doc.output('blob');const nm=`listici_${(cur().name||'dijete').replace(/[^\wčćžšđČĆŽŠĐ-]+/g,'_')}.pdf`;
+  if(!downloads){if(!(window.claude&&window.claude.use)){doc.save(nm);$('#pdfStatus').textContent='PDF je spremljen. Ispišite ga na A4.';return;}$('#pdfStatus').textContent='Preuzimanje nije dostupno u ovom prikazu.';return;}
+  try{await downloads.save({filename:nm,data:blob});$('#pdfStatus').textContent='PDF je spremljen. Ispišite ga na A4.';}
+  catch(err){$('#pdfStatus').textContent=err&&err.code==='declined'?'Preuzimanje je otkazano.':'Preuzimanje nije uspjelo. Pokušajte ponovno.';}};
+
+// ---- želja roditelja -> paket ----
+function keywordPlan(t){t=' '+t.toLowerCase()+' ';const out=[];const add=(id,o={})=>out.push({id,o});
+  const lt={'kos':'kose_d','cik':'cikcak','val':'valovi','luk':'lukovi','petlj':'petlje','krug':'krugovi','spiral':'spirale','vodorav':'vodoravne','okomit':'okomite'};
+  let crte=false;for(const k in lt)if(t.includes(k)){add('crte',{vrsta:lt[k]});crte=true;if(k==='kos')add('crte',{vrsta:'kose_l'});}
+  if(!crte&&/crt|grafomot/.test(t))add('crte',{vrsta:'mix'});
+  if(/labirint/.test(t))add('labirint');if(/put do|spoji put/.test(t))add('put');
+  if(/\bime\b|imena|svoje ime/.test(t))add('ime');
+  const sl=t.match(/slov[a-zčćšž]*\s+([a-zčćšžđ ,i]+)/i);if(/slov/.test(t))add('slova',{slova:sl?sl[1].replace(/\bi\b/g,',').toUpperCase():'A, E, I',vel:'velika'});
+  const num=(t.match(/do\s*(\d+)/)||[])[1];const mx=num?(+num<=5?'5':'10'):'5';
+  if(/brojk|pisa\w* broj/.test(t))add('brojke',{od:1,do:num?Math.min(+num,10):5});
+  if(/zbraj|plus/.test(t))add('zbrajanje',{do:mx});if(/oduzim|minus/.test(t))add('oduzimanje',{do:mx});
+  if(/brojan|prebroj|broji/.test(t))add('brojanje',{do:mx});if(/količin|spoji broj/.test(t))add('kolicina',{do:mx});
+  if(/više|manje|uspored/.test(t))add('usporedi');if(/niz|uzor/.test(t))add('nizovi');if(/oblik|trokut|kvadrat/.test(t))add('oblici');if(/brojevn/.test(t))add('brojevna',{do:mx==='5'?'10':mx});
+  if(/slog|pljes/.test(t))add('slogovi');if(/prvi glas|početn/.test(t))add('prviglas');if(/zadnji glas/.test(t))add('zadnjiglas');
+  const m=t.match(/glas\w*\s+(lj|nj|dž|[a-zčćšžđ])\b/i)||t.match(/\b(lj|nj|[rlsšzžcčćkg])\b/i);
+  if(m&&/glas|izgovor|izgovara|logoped|\br\b/.test(t)){const g=m[1].toUpperCase();if(GUIDE[g])add('vodic',{glas:g});if(SOUNDS.includes(g)){add('logoped',{glas:g});add('gdjeglas',{glas:g});}}
+  const sez=/jesen/.test(t)?'jesen':/zim/.test(t)?'zima':/proljeć|proljec/.test(t)?'proljece':/ljet/.test(t)?'ljeto':'';
+  if(sez)out.forEach(it=>{if(GENS[it.id].params.some(pr=>pr.key==='motiv'))it.o.motiv=sez;});
+  const vel=/(velik|krupn)\w* red/.test(t)?'veliki':/srednj\w* red/.test(t)?'srednji':/(mal|sitn)\w* red/.test(t)?'mali':'';const nr=(t.match(/(\d{1,2})\s*red/)||[])[1];
+  out.forEach(it=>{if(it.id==='crte'){if(vel)it.o.velicina=vel;if(nr)it.o.redovi=nr;}});
+  return out;}
+let sample=null;
+async function aiPlan(text){const p=cur();const catalog=Object.entries(GENS).map(([id,g])=>({id,kategorija:g.cat,naziv:g.label,opis:g.desc,parametri:g.params.map(pr=>({kljuc:pr.key,vrijednosti:pr.opts?pr.opts.map(x=>x[0]):pr.type==='num'?'broj':'tekst'}))}));
+  const prompt=`Ti si stručnjak za predškolske vježbe (grafomotorika, predmatematika, fonološka svijest, izgovor). Roditelj opisuje što dijete treba vježbati. Dijete: ${p.name||'dijete'}, dob ${p.age} godina.
+Želja roditelja: """${text}"""
+Katalog generatora listića (JSON): ${JSON.stringify(catalog)}
+Odaberi 2 do 8 listića iz kataloga koji najbolje odgovaraju želji i dobi. Koristi samo id-jeve i vrijednosti parametara iz kataloga.
+Vrati SAMO JSON oblika {"plan":[{"id":"...","o":{"kljuc":"vrijednost"}}],"poruka":"jedna kratka rečenica roditelju na hrvatskom"}`;
+  const res=await sample(prompt,{modelTier:'quick'});const m=res.text.match(/\{[\s\S]*\}/);const j=JSON.parse(m[0]);
+  return {plan:(j.plan||[]).filter(it=>GENS[it.id]).map(it=>({id:it.id,o:Object.assign(Object.fromEntries(GENS[it.id].params.map(pr=>[pr.key,pr.def])),it.o||{})})),poruka:j.poruka||''};}
+$('#planBtn').onclick=async()=>{const t=$('#wish').value.trim();const st=$('#planStatus');if(!t){st.textContent='Upišite ili izgovorite što dijete treba vježbati.';return;}
+  cur().wish=t;save();let res=null;
+  if(sample){st.textContent='Slažem paket…';try{res=await aiPlan(t);}catch(err){res=null;}}
+  if(!res||!res.plan.length){const kp=keywordPlan(t).map(it=>({id:it.id,o:Object.assign(Object.fromEntries(GENS[it.id].params.map(pr=>[pr.key,pr.def])),it.o)}));res={plan:kp,poruka:kp.length?'Paket je složen prema ključnim riječima iz opisa.':''};}
+  if(!res.plan.length){st.textContent='Nisam prepoznao vježbe u opisu. Pokušajte riječima poput „kose crte”, „zbrajanje do 5” ili „glas R”, ili odaberite vježbe u koraku 3.';return;}
+  plan=res.plan;save();renderPlan();st.textContent=res.poruka;await renderAll();};
+
+
+// ---- mikrofon: izgovori želju ----
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,recOn=false;
+function micUI(on,msg){recOn=on;$('#micBtn').setAttribute('aria-pressed',on);$('#micBtn').setAttribute('aria-label',on?'Zaustavi snimanje':'Izgovori želju');if(msg!=null)$('#micHint').textContent=msg;}
+const MIC_BLOCKED='Ovaj prikaz ne dopušta mikrofon. Otvorite Jurka kao zasebnu stranicu ili dodirnite mikrofon na tipkovnici mobitela.';
+$('#micBtn').onclick=async()=>{
+  if(recOn){if(rec)rec.stop();if(mrec)stopRec();return;}
+  if(!SR){ // nema prepoznavanja govora: snimi zvuk kao poruku
+    const ok=await startRec(true);if(!ok)micUI(false,MIC_BLOCKED);return;}
+  rec=new SR();rec.lang='hr-HR';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;
+  const base=$('#wish').value.trim();let finalTxt='';let heard=false;let silence=null;
+  const bump=()=>{clearTimeout(silence);silence=setTimeout(()=>{try{rec.stop();}catch(e){}},2500);};
+  rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)finalTxt+=r[0].transcript+' ';else interim+=r[0].transcript;}
+    heard=true;$('#wish').value=(base?base+' ':'')+finalTxt+interim;bump();};
+  rec.onerror=e=>{micUI(false,(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture')?MIC_BLOCKED:(e.error==='no-speech'?'Nisam ništa čula. Stisnite mikrofon i pokušajte ponovno.':'Snimanje nije uspjelo. Pokušajte ponovno.'));};
+  rec.onend=()=>{clearTimeout(silence);const was=recOn;micUI(false);if(was&&heard&&$('#wish').value.trim()){$('#micHint').textContent='Zapisano! Slažem listiće…';$('#planBtn').click();}else if(was&&!heard)$('#micHint').textContent='Nisam ništa čula. Stisnite mikrofon i pokušajte ponovno.';};
+  try{rec.start();micUI(true,'Slušam… recite što dijete treba vježbati.');bump();setTimeout(()=>{if(recOn&&!heard)bump();},100);}catch(e){micUI(false,MIC_BLOCKED);}
+};
+// ---- snimanje zvuka (poruke, izgovor djeteta) ----
+let mrec=null,chunks=[],mstream=null,fromMic=false;
+async function startRec(fromWish){try{mstream=await navigator.mediaDevices.getUserMedia({audio:true});}catch(e){return false;}
+  fromMic=!!fromWish;chunks=[];mrec=new MediaRecorder(mstream);mrec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+  mrec.onstop=()=>{mstream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:mrec.mimeType||'audio/webm'});mrec=null;
+    $('#recBtn').setAttribute('aria-pressed','false');$('#recBtn').textContent='Snimi';$('#recState').textContent='';
+    if(fromMic)micUI(false,'Ovaj preglednik ne pretvara govor u tekst, pa je želja spremljena kao glasovna poruka (u dijelu „Glasovne poruke”). Upišite je ili koristite Chrome, Edge ili Safari.');
+    if(idb){try{idb.transaction('a','readwrite').objectStore('a').put({id:'a'+Date.now(),pid:curId,t:Date.now(),blob}).onsuccess=renderAudios;}catch(e){}}};
+  mrec.start();if(fromWish)micUI(true,'Snimam… stisnite ponovno za kraj.');else{$('#recBtn').setAttribute('aria-pressed','true');$('#recBtn').textContent='Zaustavi';$('#recState').textContent='Snimam…';}return true;}
+function stopRec(){if(mrec&&mrec.state!=='inactive')mrec.stop();}
+$('#recBtn').onclick=async()=>{if(mrec){stopRec();return;}const ok=await startRec(false);if(!ok){$('#recState').textContent='Mikrofon nije dopušten u ovom prikazu. Koristite „Dodaj snimku”: na mobitelu i tabletu otvara snimač.';}};
+
+
+// ---- vodič za izgovor ----
+let guideGlas='R';
+function renderGuide(){const box=$('#guideBox');box.hidden=curCat!=='izgovor';if(box.hidden)return;const G=GUIDE[guideGlas];const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  box.innerHTML=`<div class="guide"><div class="gtop"><canvas id="mouthC" width="300" height="240" aria-hidden="true"></canvas><div style="flex:1;min-width:160px;display:grid;gap:6px">
+   <h3>Kako vježbati glas</h3><div><label for="guideSel">Glas</label><select id="guideSel">${Object.keys(GUIDE).map(k=>`<option ${k===guideGlas?'selected':''}>${k}</option>`).join('')}</select></div>
+   <p class="hint">${esc(G.slika)} · ${esc(MOUTH_LABEL[G.usta])}</p></div></div>
+   <div><h4>Kako se izgovara</h4><ul>${G.kako.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+   <div><h4>Česte pogreške</h4><ul>${G.greske.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+   <div><h4>Vježbe i igre</h4><ul>${G.vjezbe.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+   <div class="words"><h4>Riječi za vježbu</h4>${esc(G.rijeci)}</div>
+   <details><summary>Redoslijed vježbanja (za sve glasove)</summary><ol style="margin-top:6px">${GUIDE_GENERAL.koraci.map(([a,b])=>`<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join('')}</ol></details>
+   <details><summary>Savjeti za roditelje</summary><ul style="margin-top:6px">${GUIDE_GENERAL.savjeti.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>
+   <div class="warn"><b>Kada logopedu?</b><ul style="margin-top:4px">${GUIDE_GENERAL.logoped.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+   <div class="row"><button type="button" class="small" id="guideAdd">Dodaj vodič za ${guideGlas} u paket</button><button type="button" class="small ghost" id="guideAdd2">Dodaj i listiće za vježbu</button></div></div>`;
+  drawMouth($('#mouthC').getContext('2d'),G.usta,150,120,0.9);
+  $('#guideSel').onchange=e=>{guideGlas=e.target.value;renderGuide();};
+  $('#guideAdd').onclick=()=>{plan.push({id:'vodic',o:{glas:guideGlas}});save();renderPlan();$('#guideAdd').textContent='Dodano ✓';};
+  $('#guideAdd2').onclick=()=>{plan.push({id:'vodic',o:{glas:guideGlas}});if(SOUNDS.includes(guideGlas)){plan.push({id:'logoped',o:{glas:guideGlas}},{id:'gdjeglas',o:{glas:guideGlas}});}save();renderPlan();$('#guideAdd2').textContent='Dodano ✓';};}
+
+// ---- start ----
+$('#sounds').innerHTML=SOUND_INFO.map(([a,b])=>`<div><b>${a}:</b> ${b}</div>`).join('')+'<div>Orijentacijski prema logopedskoj literaturi; svako dijete ima svoj tempo.</div>';
+renderProfiles();renderTabs();renderGens();renderGuide();renderPlan();
+(async()=>{idb=await openDB();renderAudios();if(cur().photo)await loadImg(cur().photo);await renderAll();})();
+if(window.claude&&window.claude.use){claude.use('downloads').then(d=>{downloads=d;if(!d)$('#pdfBtn').title='Preuzimanje nije dostupno u ovom prikazu';});claude.use('sample').then(s=>{sample=s;});}
+</script>
+</body>
+</html>

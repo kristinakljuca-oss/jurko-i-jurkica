@@ -1,0 +1,23 @@
+/* ---- Jurko Prvaš ---- */
+.hero h1 .pv{font-size:.62em;color:var(--blue);background:var(--card);border-radius:16px;padding:2px 12px;vertical-align:middle;box-shadow:var(--shadow)}
+.pillbtn{border:0;cursor:pointer;font:inherit;font-weight:800;color:var(--ink);background:var(--sun)}
+.skola{max-width:1500px;margin:0 auto 20px}
+.skola summary{list-style:none;cursor:pointer}.skola summary::-webkit-details-marker{display:none}
+.skola .badge{font-size:14px;background:var(--sun);color:#2b2236;border-radius:999px;padding:2px 12px;font-family:var(--body)}
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:12px}
+.sk-grid .fld{display:grid;gap:4px;align-content:start}.sk-grid .hint{margin:0;font-size:12.5px}
+.sk-grid select,.sk-grid input{width:100%;min-width:0}
+.sk-checks{gap:18px;margin-top:6px}
+.tjedan{margin-top:12px;background:linear-gradient(135deg,var(--sky),var(--paper2));border-radius:18px;padding:14px 16px;display:grid;gap:4px}
+.tjedan .row{margin-top:8px}
+.sayb{margin-left:auto}
+.fld[hidden]{display:none!important}
+section.panel.skola{width:100%;max-width:none;margin:0;box-sizing:border-box}
+
+
+.plansata{margin-top:14px;border-top:2px dashed var(--line);padding-top:12px}.plansata h3{margin:0;font-family:var(--display);font-size:20px}
+
+
+.tpgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:10px}@media (max-width:900px){.tpgrid{grid-template-columns:1fr}}
+.tpdan{display:grid;gap:8px;align-content:start}.tpdan>b{font-family:var(--display);font-size:18px}
+.tpsat{border:2px solid var(--pc);border-left-width:8px;border-radius:14px;padding:8px;display:grid;gap:6px;background:var(--card)}.tpsat .tpn{font-weight:800;color:var(--pc)}.tpsat select,.tpsat input{width:100%;min-width:0;font-size:14px}.tpsat .row{gap:6px}

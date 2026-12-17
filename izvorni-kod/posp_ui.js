@@ -1,0 +1,2 @@
+// ===== Pospanko scene: učitavanje popisa priča =====
+(function(){try{fetch('pospanko/index.json').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;POSP_IDX=j;const opts=[['nasumicno','Svaki put druga'],...j.filter(s=>s.f>=3).map(s=>[s.id,`${s.n} (${s.dob})`])];['poredaj','poslici'].forEach(id=>{if(GENS[id])GENS[id].params[0].opts=opts;});try{Object.keys(thumbCache).forEach(k=>delete thumbCache[k]);renderGens();sheets.forEach(sh=>drawSheet(sh));}catch(e){}}).catch(()=>{});}catch(e){}})();
